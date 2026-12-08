@@ -110,9 +110,9 @@ def render(cfg, template=False):
     # 7 stamp circles
     days = (cfg.get("checkedDays") or [True] + [False] * 6)[:7]
     labels = ["M", "T", "W", "T", "F", "S", "S"]
-    cx0, cy = 560, sy + 104
+    cx0, cy = 540, sy + 104
     for i in range(7):
-        cx = cx0 + i * 56
+        cx = cx0 + i * 52
         filled = days[i] if i < len(days) else False
         if filled:
             d.ellipse([cx - 23, cy - 23, cx + 23, cy + 23], fill=GREEN)
@@ -120,6 +120,14 @@ def render(cfg, template=False):
         else:
             d.ellipse([cx - 23, cy - 23, cx + 23, cy + 23], outline=PANEL_LINE, width=3)
         d.text((cx, cy + 38), labels[i], font=font(REG, 20), fill=MUTED, anchor="mm")
+    if cfg.get("showNextSlot"):
+        # The empty next-stamp slot the growth sentence names: dashed gold
+        # circle waiting for a friend who holds an Agent ID but no badge.
+        cx = cx0 + 7 * 52
+        for a in range(0, 360, 24):
+            d.arc([cx - 23, cy - 23, cx + 23, cy + 23], start=a, end=a + 14, fill=GOLD, width=4)
+        d.text((cx, cy - 2), "+", font=font(BOLD, 32), fill=(180, 130, 0), anchor="mm")
+        d.text((cx, cy + 38), "NEXT", font=font(BOLD, 17), fill=(180, 130, 0), anchor="mm")
 
     # wallet line
     d.text((64, 742), "WALLET", font=font(BOLD, 26), fill=MUTED)
